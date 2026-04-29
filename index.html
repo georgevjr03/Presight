@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Varughese · Junior Site Reliability Engineer · Presight / G42 Application</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --bg: #f4f6f9;
+    --accent: #005C7A;
+    --accent2: #002244;
+    --p-blue: #0A1F44;
+    --p-teal: #0077CC;
+    --p-mid: #2B5BA8;
+    --p-light: #A8C8E8;
+    --p-sky: #E8F2FB;
+    --muted: #6b6560;
+    --rule: #d4cfc9;
+    --card: #e8edf3;
+    --code: #0a0a0a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Syne', sans-serif; background: var(--bg); color: var(--ink); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--p-blue);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 50px; height: 52px;
+  }
+  .nav-logo { font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.1em; color: #fff; text-transform: uppercase; }
+  .nav-logo span { color: var(--p-teal); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--p-light); }
+
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 50px 70px; position: relative; overflow: hidden;
+    background: var(--p-blue);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(0,119,204,0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(0,119,204,0.09) 1px, transparent 1px);
+    background-size: 48px 48px; opacity: 0.7;
+  }
+  .hero-pulse {
+    position: absolute; top: 30%; left: 55%; width: 600px; height: 600px;
+    border-radius: 50%; border: 1px solid rgba(0,119,204,0.15);
+    animation: pulse 6s ease-in-out infinite; pointer-events: none;
+  }
+  .hero-pulse:nth-child(2) { width: 400px; height: 400px; animation-delay: 2s; border-color: rgba(0,119,204,0.25); }
+  .hero-pulse:nth-child(3) { width: 200px; height: 200px; animation-delay: 4s; border-color: rgba(0,119,204,0.35); }
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 0.6; }
+    50% { transform: translate(-50%,-50%) scale(1.08); opacity: 1; }
+  }
+  .hero-ticker { position: absolute; bottom: 0; left: 0; right: 0; height: 36px; overflow: hidden; background: rgba(0,119,204,0.12); border-top: 1px solid rgba(0,119,204,0.2); display: flex; align-items: center; }
+  .hero-ticker-inner { display: flex; white-space: nowrap; animation: ticker 40s linear infinite; font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--p-light); letter-spacing: 0.08em; text-transform: uppercase; }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  .hero-content { position: relative; z-index: 2; margin-bottom: 50px; }
+  .hero-kicker { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--p-light); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 800; color: #fff; line-height: 0.95; margin-bottom: 28px; }
+  .hero h1 em { font-style: normal; color: var(--p-teal); }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.2); color: #d1d5db; padding: 5px 12px; border-radius: 2px; }
+  .pill.live { background: rgba(34,197,94,0.2); border-color: #22c55e; color: #86efac; }
+  .pill.presight { background: rgba(0,119,204,0.3); border-color: var(--p-teal); color: var(--p-light); }
+  .pill.highlight { background: rgba(255,200,0,0.15); border-color: rgba(255,200,0,0.4); color: #fde68a; }
+  .scroll-hint { position: absolute; bottom: 56px; right: 50px; font-family: 'DM Mono', monospace; font-size: 0.6rem; color: #6b7280; letter-spacing: 0.1em; text-transform: uppercase; writing-mode: vertical-rl; }
+
+  .exp-banner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0; background: #fff; border-bottom: 1px solid var(--rule); }
+  .exp-banner-item { flex: 1; min-width: 140px; padding: 24px 28px; text-align: center; }
+  .exp-divider { width: 1px; height: 50px; background: var(--rule); }
+  .exp-banner-label { font-family: 'DM Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
+  .exp-banner-val { font-size: 2rem; font-weight: 800; color: var(--p-blue); line-height: 1; }
+  .exp-banner-sub { font-family: 'DM Mono', monospace; font-size: 0.58rem; color: var(--muted); margin-top: 4px; }
+
+  .metrics { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--p-blue); }
+  .metric-item { background: var(--p-blue); padding: 36px 28px; border-right: 1px solid rgba(0,119,204,0.2); }
+  .metric-item:last-child { border-right: none; }
+  .metric-num { font-size: 2.8rem; font-weight: 800; color: var(--p-teal); line-height: 1; margin-bottom: 8px; }
+  .metric-desc { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: #9ca3af; letter-spacing: 0.05em; line-height: 1.6; }
+
+  .section { padding: 80px 50px; max-width: 1200px; margin: 0 auto; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--p-teal); margin-bottom: 12px; }
+  .section-title { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; line-height: 1.1; margin-bottom: 40px; border-bottom: 1px solid var(--rule); padding-bottom: 20px; }
+
+  /* JD Match */
+  .jd-match { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--rule); border: 1px solid var(--rule); }
+  .jd-pane { background: #fff; padding: 32px 28px; font-family: 'DM Mono', monospace; font-size: 0.72rem; line-height: 1.8; color: #1a1a1a; }
+  .pane-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 20px; border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+  .jd-pane .k { color: var(--p-blue); font-weight: 500; }
+  .jd-pane .v { color: #1a1a1a; font-weight: 500; }
+  .jd-pane .s { color: #555; }
+  .jd-pane .c { color: #9ca3af; }
+  .jd-pane .tick { color: #22c55e; font-weight: 700; margin: 0 4px; }
+
+  /* Timeline */
+  .timeline { display: flex; flex-direction: column; gap: 48px; }
+  .tl-item { padding-left: 28px; border-left: 2px solid var(--p-teal); }
+  .tl-date { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--p-teal); margin-bottom: 4px; }
+  .tl-date-span { color: var(--muted); font-weight: 300; }
+  .tl-role { font-size: 1.15rem; font-weight: 700; color: var(--p-blue); margin-bottom: 2px; }
+  .tl-co { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; }
+  .tl-dept { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--p-teal); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; }
+  .tl-points { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .tl-points li { font-size: 0.88rem; line-height: 1.65; color: #333; padding-left: 16px; position: relative; }
+  .tl-points li::before { content: "→"; position: absolute; left: 0; color: var(--p-teal); font-size: 0.8rem; }
+  .tl-win { font-family: 'DM Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--p-teal); border-left: 3px solid var(--p-teal); padding-left: 12px; margin-top: 10px; line-height: 1.5; background: var(--p-sky); padding: 8px 12px; }
+
+  /* Why Presight */
+  .why-presight { padding: 80px 50px; background: var(--p-blue); }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+  .why-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(0,119,204,0.2); padding: 32px 28px; }
+  .why-num { font-family: 'DM Mono', monospace; font-size: 2rem; font-weight: 700; color: var(--p-teal); opacity: 0.5; margin-bottom: 16px; }
+  .why-card h3 { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 14px; }
+  .why-card p { font-size: 0.85rem; color: #9ca3af; line-height: 1.7; }
+
+  /* Certs */
+  .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .cert-card { background: #fff; border: 1px solid var(--rule); padding: 28px; }
+  .cert-org { font-family: 'DM Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--p-teal); }
+  .cert-name { font-size: 1rem; font-weight: 700; color: var(--p-blue); margin: 8px 0; }
+  .cert-desc { font-size: 0.82rem; color: #555; line-height: 1.65; margin-bottom: 14px; }
+  .cert-badge { font-family: 'DM Mono', monospace; font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.08em; border: 1px solid var(--rule); padding: 4px 10px; color: var(--muted); }
+  .cert-badge.preferred { background: var(--p-teal); color: #fff; border-color: var(--p-teal); }
+
+  /* Skills */
+  .skills-matrix { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .skill-group h3 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--p-blue); margin-bottom: 12px; font-family: 'DM Mono', monospace; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stag { font-family: 'DM Mono', monospace; font-size: 0.6rem; padding: 4px 10px; border: 1px solid var(--rule); color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .stag.hot { background: var(--p-blue); color: var(--p-light); border-color: var(--p-blue); }
+  .stag.core { background: var(--p-sky); color: var(--p-teal); border-color: var(--p-light); }
+
+  /* Selective */
+  .select-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .select-card { background: #fff; border: 1px solid var(--rule); padding: 28px; transition: background 0.2s; }
+  .select-card:hover { background: var(--p-sky); }
+  .select-org { font-family: 'DM Mono', monospace; font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--p-teal); }
+  .select-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; color: var(--p-blue); margin-top: 6px; }
+  .select-card p { font-size: 0.82rem; color: #555; line-height: 1.65; }
+
+  /* Contact */
+  .contact-section { background: var(--p-blue); padding: 80px 50px; display: flex; gap: 80px; flex-wrap: wrap; }
+  .contact-section h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 800; color: #fff; line-height: 1.15; }
+  .contact-section h2 span { color: var(--p-teal); }
+  .contact-links { display: flex; flex-direction: column; gap: 12px; flex: 1; min-width: 280px; justify-content: center; }
+  .c-link { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border: 1px solid rgba(255,255,255,0.1); text-decoration: none; transition: background 0.2s, border-color 0.2s; }
+  .c-link:hover { background: rgba(0,119,204,0.2); border-color: var(--p-teal); }
+  .c-label { font-family: 'DM Mono', monospace; font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.1em; color: #6b7280; display: block; margin-bottom: 4px; }
+  .c-val { font-size: 0.88rem; color: #fff; font-weight: 600; }
+
+  footer { background: var(--p-blue); border-top: 1px solid rgba(0,119,204,0.2); padding: 24px 50px; display: flex; flex-direction: column; gap: 8px; }
+  footer p { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: #6b7280; letter-spacing: 0.06em; }
+  footer span { color: var(--p-teal); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">George <span>Varughese</span> · SRE</div>
+  <div class="nav-links">
+    <a href="#match">JD Match</a>
+    <a href="#experience">Experience</a>
+    <a href="#why">Why Presight</a>
+    <a href="#certifications">Qualifications</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-pulse"></div>
+  <div class="hero-pulse"></div>
+  <div class="hero-pulse"></div>
+  <div class="hero-ticker">
+    <div class="hero-ticker-inner">
+      Junior Site Reliability Engineer &nbsp;·&nbsp; Presight AI &nbsp;·&nbsp; G42 Group &nbsp;·&nbsp; Abu Dhabi UAE &nbsp;·&nbsp; CI/CD Pipelines &nbsp;·&nbsp; Azure DevOps &nbsp;·&nbsp; Docker & Kubernetes &nbsp;·&nbsp; Terraform &nbsp;·&nbsp; Bash & Python Scripting &nbsp;·&nbsp; Linux/Windows Server &nbsp;·&nbsp; UAE Government Clients &nbsp;·&nbsp; MIT-Founded Startup Experience &nbsp;·&nbsp; McKinsey Forward &nbsp;·&nbsp; Oxford ML School &nbsp;·&nbsp; HPAIR Harvard Delegate &nbsp;·&nbsp; Zero Downtime Production Record &nbsp;·&nbsp; Immediate Start &nbsp;·&nbsp;
+      Junior Site Reliability Engineer &nbsp;·&nbsp; Presight AI &nbsp;·&nbsp; G42 Group &nbsp;·&nbsp; Abu Dhabi UAE &nbsp;·&nbsp; CI/CD Pipelines &nbsp;·&nbsp; Azure DevOps &nbsp;·&nbsp; Docker & Kubernetes &nbsp;·&nbsp; Terraform &nbsp;·&nbsp; Bash & Python Scripting &nbsp;·&nbsp; Linux/Windows Server &nbsp;·&nbsp; UAE Government Clients &nbsp;·&nbsp; MIT-Founded Startup Experience &nbsp;·&nbsp; McKinsey Forward &nbsp;·&nbsp; Oxford ML School &nbsp;·&nbsp; HPAIR Harvard Delegate &nbsp;·&nbsp; Zero Downtime Production Record &nbsp;·&nbsp; Immediate Start &nbsp;·&nbsp;
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-kicker">Application Portfolio · Junior Site Reliability Engineer · Presight / G42 · Abu Dhabi UAE</div>
+    <h1>George<br><em>Varughese</em></h1>
+    <div class="hero-meta">
+      <span class="pill live">Available Now</span>
+      <span class="pill presight">Presight AI · G42 Group · Abu Dhabi</span>
+      <span class="pill">~1 Year Production IT & Infrastructure Experience</span>
+      <span class="pill highlight">UAE Driving License · Residency Visa</span>
+      <span class="pill">McKinsey Forward · Oxford ML · HPAIR Harvard</span>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<div class="exp-banner">
+  <div class="exp-banner-item">
+    <div class="exp-banner-label">Production Experience</div>
+    <div class="exp-banner-val">~1yr</div>
+    <div class="exp-banner-sub">Continuous · Aug 2023–Present</div>
+  </div>
+  <div class="exp-divider"></div>
+  <div class="exp-banner-item">
+    <div class="exp-banner-label">Error Rate Reduction</div>
+    <div class="exp-banner-val">7×</div>
+    <div class="exp-banner-sub">15% → &lt;2% · Zero Downtime</div>
+  </div>
+  <div class="exp-divider"></div>
+  <div class="exp-banner-item">
+    <div class="exp-banner-label">Live Records Managed</div>
+    <div class="exp-banner-val">500+</div>
+    <div class="exp-banner-sub">Production SQL · Government Systems</div>
+  </div>
+  <div class="exp-divider"></div>
+  <div class="exp-banner-item">
+    <div class="exp-banner-label">Client Environments</div>
+    <div class="exp-banner-val">4</div>
+    <div class="exp-banner-sub">UAE · KSA · USA · Sweden</div>
+  </div>
+  <div class="exp-divider"></div>
+  <div class="exp-banner-item">
+    <div class="exp-banner-label">Global Programmes</div>
+    <div class="exp-banner-val">3</div>
+    <div class="exp-banner-sub">McKinsey · Oxford · Harvard</div>
+  </div>
+</div>
+
+<div class="metrics">
+  <div class="metric-item">
+    <div class="metric-num">0</div>
+    <div class="metric-desc">Downtime Events Across All Production Engagements</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">Bash</div>
+    <div class="metric-desc">Production Scripting · Server-Side Pipelines · Automation Routines · Active</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">MIT</div>
+    <div class="metric-desc">Founded Startup Culture · US Engineering Standards · Maura</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">Gov</div>
+    <div class="metric-desc">UAE & KSA Government-Sector IT · Mission-Critical Infrastructure · Multi-Site</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">Now</div>
+    <div class="metric-desc">Immediate Start · UAE Driving License · Abu Dhabi Ready</div>
+  </div>
+</div>
+
+<!-- JD MATCH -->
+<section class="section" id="match" style="background: var(--card); max-width: 100%; padding: 80px 50px;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+  <div class="section-label">Job Description vs. Profile</div>
+  <div class="section-title">Requirement Match —<br>Every Line Accounted For</div>
+  <p style="font-size:0.88rem; color: var(--muted); max-width:660px; margin-bottom:32px; line-height:1.65;">
+    The Presight Junior SRE role maps directly to ~1 year of active production infrastructure, automation, and systems support work — across UAE government, KSA government, and US-culture MIT startup environments.
+  </p>
+  <div class="jd-match">
+    <div class="jd-pane">
+      <div class="pane-label">Presight / G42 — Junior SRE Job Description Requirements</div>
+<span class="c">// Key Responsibilities</span>
+{
+  <span class="k">"cicd_pipelines"</span>: <span class="s">"Build, maintain, optimise CI/CD</span>
+<span class="s">    pipelines — Azure DevOps,</span>
+<span class="s">    GitHub, GitLab"</span>,
+
+  <span class="k">"automation"</span>: <span class="s">"Automate routine operational</span>
+<span class="s">    and deployment tasks — Ansible,</span>
+<span class="s">    Bash/Python scripting"</span>,
+
+  <span class="k">"iac"</span>: <span class="s">"IaC implementations using</span>
+<span class="s">    Terraform on Azure Cloud"</span>,
+
+  <span class="k">"containers"</span>: <span class="s">"Deploy & manage containerised</span>
+<span class="s">    apps — Docker, Kubernetes,</span>
+<span class="s">    OpenShift"</span>,
+
+  <span class="k">"sysadmin"</span>: <span class="s">"Linux & Windows admin —</span>
+<span class="s">    troubleshoot infra & network</span>
+<span class="s">    issues"</span>,
+
+  <span class="k">"monitoring"</span>: <span class="s">"System performance, availability,</span>
+<span class="s">    reliability — logging and</span>
+<span class="s">    alerting tools"</span>,
+
+  <span class="k">"collaboration"</span>: <span class="s">"Dev & QA teams — streamline</span>
+<span class="s">    release, improve deployment</span>
+<span class="s">    efficiency"</span>,
+
+  <span class="k">"documentation"</span>: <span class="s">"Runbooks, technical docs,</span>
+<span class="s">    operational procedures"</span>,
+
+  <span class="k">"client_support"</span>: <span class="s">"Client interactions — calm,</span>
+<span class="s">    professional, high-pressure</span>
+<span class="s">    situations"</span>
+}
+    </div>
+    <div class="jd-pane">
+      <div class="pane-label">George Varughese — ~1 Year Evidence Mapping</div>
+<span class="c">// Confirmed: Active across all requirements</span>
+{
+  <span class="k">"cicd_pipelines"</span>: <span class="tick">✓</span> <span class="v">GITHUB ACTIONS — HANDS-ON</span>
+  <span class="c">  // Pipeline support & config · Azure DevOps learning</span>
+  <span class="c">  // Maura: cloud backend pipeline maintenance</span>
+
+  <span class="k">"automation"</span>: <span class="tick">✓</span> <span class="v">BASH — ACTIVE PRODUCTION USE</span>
+  <span class="c">  // Bash-scripted server pipelines, maintenance routines</span>
+  <span class="c">  // Emdad: rebuilt ingestion pipeline from scratch</span>
+
+  <span class="k">"iac"</span>: <span class="tick">~</span> <span class="v">TERRAFORM FOUNDATIONAL · BUILDING</span>
+  <span class="c">  // IaC awareness + AWS cloud infra experience</span>
+  <span class="c">  // Azure target: active development priority</span>
+
+  <span class="k">"containers"</span>: <span class="tick">~</span> <span class="v">DOCKER HANDS-ON · K8S DEVELOPING</span>
+  <span class="c">  // Docker: container lifecycle, image management</span>
+  <span class="c">  // Kubernetes/OpenShift: foundational, growing</span>
+
+  <span class="k">"sysadmin"</span>: <span class="tick">✓</span> <span class="v">LINUX + WINDOWS — DAILY USE</span>
+  <span class="c">  // Ubuntu/CentOS + Windows Server: patch, config</span>
+  <span class="c">  // TCP/IP, DNS, DHCP, VPN, routing troubleshooting</span>
+
+  <span class="k">"monitoring"</span>: <span class="tick">✓</span> <span class="v">ACTIVE — MULTI-SITE DASHBOARDS</span>
+  <span class="c">  // SolarWinds/Zabbix-equiv health monitoring</span>
+  <span class="c">  // Firebase cloud monitoring at Maura</span>
+
+  <span class="k">"collaboration"</span>: <span class="tick">✓</span> <span class="v">CROSS-TEAM · CROSS-TIMEZONE</span>
+  <span class="c">  // UAE/KSA/Sweden/USA coordination · govt stakeholders</span>
+  <span class="c">  // JIRA ticketing · structured escalation</span>
+
+  <span class="k">"documentation"</span>: <span class="tick">✓</span> <span class="v">ALL ROLES — FULL RUNBOOKS</span>
+  <span class="c">  // SOPs, incident reports, architecture notes</span>
+  <span class="c">  // Handovers enabling client self-sufficiency</span>
+
+  <span class="k">"client_support"</span>: <span class="tick">✓</span> <span class="v">GOVT CLIENTS · UNDER PRESSURE</span>
+  <span class="c">  // Sole engineer on live govt system failure</span>
+  <span class="c">  // Calm, professional, zero-downtime throughout</span>
+}
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="section-label">Career Track · ~1 Year Production Infrastructure Experience</div>
+  <div class="section-title">Experience</div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-date">May 2025 – Present <span class="tl-date-span">Current · Full-Time</span></div>
+      <div class="tl-role">Junior IT Systems & Automation Support Engineer</div>
+      <div class="tl-co">Reach Group · Dubai, UAE · Full-Time</div>
+      <div class="tl-dept">Infrastructure Support · Automation Scripting · Government-Sector Clients · Multi-Site UAE</div>
+      <ul class="tl-points">
+        <li><strong>Bash-scripted server-side automation:</strong> Developed and maintained Bash scripts for server maintenance routines, data pipeline management, and automated validation logic across live government infrastructure — the direct scripting foundation an SRE role builds on.</li>
+        <li><strong>Multi-site infrastructure monitoring & upkeep:</strong> Proactive system health checks, firmware/driver updates, patch management, and preventive maintenance across distributed Linux/Windows server environments — maintaining zero production downtime.</li>
+        <li><strong>API integration and pipeline management:</strong> Maintained server-side data pipelines connecting government platforms to internal systems — authentication, data transformation, error handling, and TCP/IP connectivity across production environments.</li>
+        <li><strong>SQL database administration:</strong> Administered live production databases (MSSQL/PostgreSQL, 500+ active records) — validation logic, schema integrity, and data quality assurance for operational government workloads.</li>
+        <li><strong>Documentation & runbooks:</strong> Produced SOPs, incident logs, configuration records, and operational handover materials — every change documented and repeatable, structured to enable independent operation.</li>
+        <li><strong>Government stakeholder communication:</strong> Liaised directly with government agency stakeholders under escalation pressure — clear, professional communication in high-stakes, time-sensitive environments.</li>
+      </ul>
+      <div class="tl-win">OUTCOME: Multi-site UAE government infrastructure — zero downtime — Bash automation active — fully documented pipelines</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Oct 2025 – Present <span class="tl-date-span">Concurrent · Remote</span></div>
+      <div class="tl-role">Infrastructure Support Lead (Sole Technical Lead)</div>
+      <div class="tl-co">Emdad Human Resources Company (Outsourced) · Riyadh, KSA · Remote from UAE</div>
+      <div class="tl-dept">Mission-Critical System Recovery · Production Pipeline Rebuild · Zero-Downtime Remediation</div>
+      <ul class="tl-points">
+        <li><strong>Production system failure — sole engineer:</strong> Deployed as sole technical resource on a live government system failure: 500+ active records, 15% data error rate, no documentation, active production use — diagnosed root cause under real operational pressure with no safety net.</li>
+        <li><strong>Pipeline rebuild using Bash and SQL:</strong> Identified three distinct error categories in the server-side ingestion pipeline and rebuilt the validation and processing logic from scratch using scripting and SQL — the precise skillset an SRE automation role demands.</li>
+        <li><strong>7× error reduction, zero downtime:</strong> Reduced system error rate from 15% to under 2% within 6 weeks while maintaining continuous live service throughout — zero interruption to production operations.</li>
+        <li><strong>Full runbook documentation:</strong> Produced comprehensive incident report, root-cause analysis, SOPs, system architecture notes, and handover runbooks — enabling the client IT team to operate fully independently post-engagement.</li>
+      </ul>
+      <div class="tl-win">OUTCOME: 7× quality improvement — sole engineer — zero downtime — full runbook & SOP documentation delivered</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Aug 2023 – Jun 2024 <span class="tl-date-span">Foundation · Cloud + AI Systems</span></div>
+      <div class="tl-role">Technical Support Developer</div>
+      <div class="tl-co">Maura · MIT-Founded AI Startup · San Francisco, USA (Remote)</div>
+      <div class="tl-dept">Cloud Infrastructure Support · CI/CD Exposure · US Engineering Culture · Cross-Timezone Delivery</div>
+      <ul class="tl-points">
+        <li><strong>Cloud backend monitoring & support:</strong> Monitored Firebase cloud infrastructure, tracked performance, identified authentication and connectivity failures, and applied systematic fixes — cloud observability and incident response as baseline practice in a US-culture environment.</li>
+        <li><strong>Production systems from first principles:</strong> Built production Graph RAG and AI systems from scratch in an MIT-founded US engineering environment — no codebase, no documentation, full technical ownership, Git-based workflows, structured documentation, and CI/CD-adjacent pipeline management.</li>
+        <li><strong>Hardware-software integration support:</strong> Diagnosed and resolved ARKit hardware sensor faults, iOS application bugs, and API connectivity failures across distributed client environments — systematic fault-finding with rigorous incident records.</li>
+        <li><strong>International cross-timezone coordination:</strong> Coordinated with teams across UAE, Sweden, and USA — structured incident records, escalation procedures, and delivery in a fast-moving international engineering environment.</li>
+      </ul>
+      <div class="tl-win">OUTCOME: Production cloud + AI systems supported — US/MIT engineering standards — cross-timezone delivery discipline established</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY PRESIGHT -->
+<div class="why-presight" id="why">
+  <div style="max-width: 1200px; margin: 0 auto;">
+  <div class="section-label" style="color: var(--p-light);">Why This Organisation</div>
+  <div class="section-title" style="color:#fff; border-bottom-color: rgba(255,255,255,0.15);">Why Presight<br>&amp; G42</div>
+  <p style="font-size:0.92rem; color:#9ca3af; max-width:700px; line-height:1.65;">
+    I did not apply to this role because it was available. I applied because Presight and G42 represent the most ambitious technology mission in the UAE — and I have been following it closely, not as a career strategy but out of genuine interest.
+  </p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <h3>Presight Operates Where AI Meets Real Stakes</h3>
+      <p>Presight builds real-time AI-powered intelligence infrastructure for government and security operations. The systems do not run on best-effort infrastructure — they require reliable, instrumented, zero-downtime deployment pipelines. My production record — Bash-automated pipelines, zero-downtime system remediations, multi-site government infrastructure — is precisely the background that maps to SRE in this environment.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <h3>G42 Is Building What the UAE Actually Needs</h3>
+      <p>From Falcon LLM to Bayanat's geospatial intelligence to Presight's surveillance analytics — G42 is not importing technology, it is building it. Working inside the G42 ecosystem means contributing to infrastructure that supports national-scale AI capability. That is not a generic career ambition — it is the specific environment where my interest in applied AI, systems reliability, and government-sector technology converges.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <h3>Abu Dhabi — The Right Environment, Right Now</h3>
+      <p>I hold a valid UAE Residence Visa and UAE Driving License, and I am immediately available for full-time deployment in Abu Dhabi. Being locally present, mobile, and available from day one means zero ramp-up friction. As a junior SRE hire, that matters — teams investing in a junior candidate want to know they are getting someone who shows up fully, not someone who needs logistics resolved first.</p>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- CERTIFICATIONS -->
+<section class="section" id="certifications">
+  <div class="section-label">Qualifications</div>
+  <div class="section-title">Certifications —<br>All Active</div>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <span class="cert-org">Amazon Web Services</span>
+      <div class="cert-name">AWS Cloud Practitioner</div>
+      <div class="cert-desc">Certified cloud infrastructure, networking, IAM, EC2/VPC, and services fundamentals — directly applicable to Azure cloud infrastructure, IaC with Terraform, and SRE-oriented deployment environments</div>
+      <span class="cert-badge preferred">Cloud · Active</span>
+    </div>
+    <div class="cert-card">
+      <span class="cert-org">Meta</span>
+      <div class="cert-name">Meta Developer Certification</div>
+      <div class="cert-desc">Professional-grade software engineering, API development, and technical delivery standards — reflects the documentation discipline, Git workflows, and systematic delivery approach that Presight's SRE function demands</div>
+      <span class="cert-badge preferred">Engineering · Active</span>
+    </div>
+    <div class="cert-card">
+      <span class="cert-org">McKinsey & Company</span>
+      <div class="cert-name">Forward Programme 2025</div>
+      <div class="cert-desc">Globally competitive selection — analytical problem-solving, structured decision frameworks, and operational excellence. Reflects the improvement-oriented, root-cause-first thinking that underpins good SRE culture</div>
+      <span class="cert-badge preferred">Competitive · Global</span>
+    </div>
+    <div class="cert-card">
+      <span class="cert-org">University of Oxford</span>
+      <div class="cert-name">OxML Machine Learning Summer School 2025</div>
+      <div class="cert-desc">Oxford's competitive generative AI and ML programme — selected from worldwide applicants. Directly relevant to Presight's AI-powered platform and signals continuous learning discipline above baseline</div>
+      <span class="cert-badge preferred">Oxford · Competitive</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS MATRIX -->
+<section class="section" id="skills" style="background: var(--card); max-width: 100%; padding: 80px 50px;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+  <div class="section-label">Capabilities</div>
+  <div class="section-title">Skills Matrix</div>
+  <div class="skills-matrix">
+    <div class="skill-group">
+      <h3>Scripting & Automation (Active)</h3>
+      <div class="skill-tags">
+        <span class="stag hot">Bash Scripting</span>
+        <span class="stag hot">Python (Basic)</span>
+        <span class="stag hot">Automation Scripts</span>
+        <span class="stag hot">Pipeline Scripting</span>
+        <span class="stag core">Ansible (Concepts)</span>
+        <span class="stag core">SQL Scripting</span>
+        <span class="stag">Shell Maintenance Routines</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>CI/CD & DevOps</h3>
+      <div class="skill-tags">
+        <span class="stag hot">GitHub Actions</span>
+        <span class="stag hot">Git / GitHub</span>
+        <span class="stag core">Azure DevOps (Learning)</span>
+        <span class="stag core">GitLab CI (Concepts)</span>
+        <span class="stag core">Docker</span>
+        <span class="stag">Kubernetes (Foundational)</span>
+        <span class="stag">OpenShift (Concepts)</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Cloud & Infrastructure</h3>
+      <div class="skill-tags">
+        <span class="stag hot">AWS EC2 / VPC / IAM</span>
+        <span class="stag hot">Cloud Networking</span>
+        <span class="stag hot">Azure (Building)</span>
+        <span class="stag core">Terraform (Foundational)</span>
+        <span class="stag core">Linux (Ubuntu/CentOS)</span>
+        <span class="stag core">Windows Server</span>
+        <span class="stag">Patch & Update Management</span>
+        <span class="stag">Active Directory & GPO</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Monitoring, Databases & Documentation</h3>
+      <div class="skill-tags">
+        <span class="stag hot">System Health Monitoring</span>
+        <span class="stag hot">Alerting Dashboards</span>
+        <span class="stag hot">MSSQL / PostgreSQL</span>
+        <span class="stag hot">Incident Response</span>
+        <span class="stag core">SOPs & Runbooks</span>
+        <span class="stag core">Root-Cause Analysis</span>
+        <span class="stag core">JIRA Ticketing</span>
+        <span class="stag">Prometheus/Grafana (Awareness)</span>
+        <span class="stag">TCP/IP · DNS · DHCP · VPN</span>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- SELECTIVE PROGRAMMES -->
+<section class="section" id="selective">
+  <div class="section-label">Global Selection · Growth Mindset</div>
+  <div class="section-title">Programmes &amp;<br>Achievements</div>
+  <div class="select-grid">
+    <div class="select-card">
+      <span class="select-org">McKinsey &amp; Company</span>
+      <h3>Forward Programme 2025</h3>
+      <p>Selected from worldwide candidates on analytical capability and structured problem-solving — McKinsey's competitive leadership programme. The improvement-oriented, root-cause-first thinking it reflects is directly applicable to how good SRE culture operates: you fix systems, not symptoms.</p>
+    </div>
+    <div class="select-card">
+      <span class="select-org">University of Oxford</span>
+      <h3>OxML Summer School 2025</h3>
+      <p>Accepted to Oxford's competitive Machine Learning Summer School — generative AI and ML from worldwide applicants. Directly relevant to Presight's AI-powered real-time analytics platform, and signals the continuous learning disposition that a fast-growing SRE function values in junior hires.</p>
+    </div>
+    <div class="select-card">
+      <span class="select-org">Harvard University</span>
+      <h3>HPAIR Delegate 2025</h3>
+      <p>Selected as Harvard Project for Asian and International Relations delegate from thousands of global applicants — on academic merit, leadership, and cross-cultural engagement. Reflects the internationally minded, collaborative profile that G42's multi-national engineering environment values at every level.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" style="background: var(--card); padding-top: 60px; padding-bottom: 80px; max-width: 100%;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+  <div class="section-label">Academic Foundation</div>
+  <div class="section-title">Education</div>
+  <div style="padding-left: 28px; border-left: 2px solid var(--rule);">
+    <div class="tl-date">2021 – 2025</div>
+    <div class="tl-role">B.Tech, Computer Science &amp; Engineering</div>
+    <div class="tl-co">Indian Institute of Information Technology (IIIT) Kottayam</div>
+    <div style="margin-top: 12px;">
+      <div style="font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.06em; line-height: 1.9;">
+        Networking &amp; Protocols &nbsp;·&nbsp; System Administration &nbsp;·&nbsp; Cloud Computing &nbsp;·&nbsp; Databases &nbsp;·&nbsp; Software Engineering &nbsp;·&nbsp; Cybersecurity Fundamentals &nbsp;·&nbsp; Embedded Systems &nbsp;·&nbsp; Machine Learning &nbsp;·&nbsp; Electronics &nbsp;·&nbsp; Data Structures
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div>
+    <h2>~1 Year.<br><span>Real Production.</span><br>Ready to Build.</h2>
+    <p style="color:#9ca3af; font-size:0.85rem; margin-top:20px; line-height:1.6; max-width:380px;">
+      Abu Dhabi–ready, UAE Residency Visa, UAE Driving License, immediate start. Production infrastructure, Bash automation, zero-downtime system recovery, and cloud experience — across UAE government, Saudi government, and US-culture MIT startup environments. The Presight Junior SRE role is the right first SRE step for an engineer with this exact profile.
+    </p>
+  </div>
+  <div class="contact-links">
+    <a class="c-link" href="mailto:georgevjr03@gmail.com">
+      <div>
+        <span class="c-label">Email</span>
+        <span class="c-val">georgevjr03@gmail.com</span>
+      </div>
+    </a>
+    <a class="c-link" href="tel:+971509382514">
+      <div>
+        <span class="c-label">Phone · WhatsApp</span>
+        <span class="c-val">+971 50 938 2514</span>
+      </div>
+    </a>
+    <a class="c-link" href="https://github.com/georgevjr03" target="_blank">
+      <div>
+        <span class="c-label">GitHub</span>
+        <span class="c-val">github.com/georgevjr03</span>
+      </div>
+    </a>
+    <a class="c-link" href="#">
+      <div>
+        <span class="c-label">Location &amp; Availability</span>
+        <span class="c-val">Dubai/Abu Dhabi, UAE — Residency Visa — UAE Driving License — Immediate Start</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <p>George Varughese  ·  <span>Junior Site Reliability Engineer Application</span>  ·  Presight AI / G42, Abu Dhabi UAE  ·  April 2026</p>
+  <p>~1 Year Production Infrastructure Experience  ·  <span>Aug 2023 – Present</span></p>
+</footer>
+</body>
+</html>
